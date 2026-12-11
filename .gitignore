@@ -25,6 +25,9 @@ Thumbs.db
 
 # Internal planning & strategy docs (keep local, do not publish to GitHub)
 docs/COMPETITOR_ANALYSIS.md
+docs/GEO_STRATEGY.md
+docs/SEO_STRATEGY.md
+docs/DISCOVERABILITY_EVALUATION.md
 PROJECT_CONTEXT.md
 PROJECT_STATUS.md
 AGENTS.md

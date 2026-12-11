@@ -1,0 +1,215 @@
+# dirham-kit
+
+> A customizable UAE Dirham currency toolkit for JavaScript, TypeScript, React and Next.js, featuring currency formatting, symbol components, price ranges, sale prices, currency inputs, animations and global theming.
+
+- Package: `dirham-kit`
+- Version: `0.1.0`
+- License: MIT
+- Author: Nadeer E P (https://www.nadeerep.in/)
+- Repository: https://github.com/nadeerep07/dirham-kit
+- Flutter Counterpart: https://pub.dev/packages/dirham_symbol
+
+## Installation
+```bash
+npm install dirham-kit
+```
+
+## Supported Frameworks
+- Node.js >= 18 (ESM & CJS)
+- Vanilla JavaScript & TypeScript (zero React dependencies in core)
+- React 18 & 19 (optional peerDependency)
+- Next.js 14 & 15 App Router (dedicated `dirham-kit/react/server` RSC entry + `dirham-kit/react` client entry)
+
+## Documentation
+- Installation: https://nadeerep07.github.io/dirham-kit/docs/installation
+- Quick Start: https://nadeerep07.github.io/dirham-kit/docs/quick-start
+- Core Formatting: https://nadeerep07.github.io/dirham-kit/docs/core/formatting
+- Core Parsing: https://nadeerep07.github.io/dirham-kit/docs/core/parsing
+- Fils Conversion: https://nadeerep07.github.io/dirham-kit/docs/core/fils-conversion
+- DirhamIcon & DirhamSymbol: https://nadeerep07.github.io/dirham-kit/docs/react/dirham-icon
+- DirhamPrice: https://nadeerep07.github.io/dirham-kit/docs/react/dirham-price
+- InlineDirhamText: https://nadeerep07.github.io/dirham-kit/docs/react/inline-dirham-text
+- DirhamPriceRange: https://nadeerep07.github.io/dirham-kit/docs/react/price-range
+- DirhamSalePrice: https://nadeerep07.github.io/dirham-kit/docs/react/sale-price
+- DirhamBadge: https://nadeerep07.github.io/dirham-kit/docs/react/discount-badge
+- DirhamInput: https://nadeerep07.github.io/dirham-kit/docs/react/currency-input
+- AnimatedDirhamPrice: https://nadeerep07.github.io/dirham-kit/docs/react/animated-price
+- DirhamProvider & useDirham: https://nadeerep07.github.io/dirham-kit/docs/react/theme-provider
+- Next.js App Router Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/nextjs
+- Arabic & RTL Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/arabic-rtl
+- E-Commerce Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/ecommerce
+- Flutter Migration Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/flutter-migration
+- API Reference: https://nadeerep07.github.io/dirham-kit/docs/api-reference
+- Benchmarks: https://nadeerep07.github.io/dirham-kit/benchmarks
+- Interactive Playground: https://nadeerep07.github.io/dirham-kit/playground
+- Full Consolidated Reference: https://nadeerep07.github.io/dirham-kit/llms-full.txt
+
+---
+
+# Public API Reference
+
+## Core Entry (`dirham-kit`)
+- **Formatting**: `formatDirham(amount, options?)`, `formatDirhamNumber(amount, options?)`, `formatDirhamGlyph(amount, options?)`, `formatDirhamCompact(amount, options?)`, `roundAmount(value, digits, mode?)`
+- **Parsing & Numerals**: `parseDirham(input, options?)`, `toEasternArabicNumerals(str)`, `fromEasternArabicNumerals(str)`, `DirhamInvalidAmountError`
+- **Fils Minor Units**: `toFils(amount, options?)`, `filsToDirham(fils)`, `filsToDirhamString(fils, options?)`
+- **Input Formatting**: `formatDirhamInput(rawValue, options?)`
+- **E-Commerce Math**: `calculateDiscountPercentage(original, sale, options?)`, `calculateSavings(original, sale)`
+- **Symbol & SVG**: `getDirhamSymbolText(type)`, `resolveSymbolPosition(type, pos?)`, `getDirhamSvgString(options?)`
+- **Constants**: `DIRHAM_CURRENCY_CODE`, `DIRHAM_ARABIC_SYMBOL`, `DIRHAM_SHORT_SYMBOL`, `DIRHAM_UNICODE_CODEPOINT` (`'U+20C3'`), `DIRHAM_UNICODE_CHAR` (`'\u20c3'`), `FILS_PER_DIRHAM`, `DEFAULT_LOCALE`, `DIRHAM_SVG_VIEWBOX`, `DIRHAM_SVG_ASPECT_RATIO`, `DIRHAM_SVG_PATH_DATA`, `DIRHAM_SYMBOL_METADATA`
+
+## React Client Entry (`dirham-kit/react`)
+- `DirhamProvider`, `useDirham`
+- `DirhamIcon`, `DirhamSymbol`, `DirhamPrice`, `InlineDirhamText`, `DirhamPriceRange`, `DirhamSalePrice`, `DirhamBadge`
+- `DirhamInput`, `AnimatedDirhamPrice`
+
+## React Server Entry (`dirham-kit/react/server`)
+- `DirhamIcon`, `DirhamSymbol`, `DirhamPrice`, `InlineDirhamText`, `DirhamPriceRange`, `DirhamSalePrice`, `DirhamBadge`
+
+## Stylesheet (`dirham-kit/styles.css`)
+- Optional scoped CSS rules for `.dirham-*` elements and `--dirham-*` custom properties.
+
+---
+
+# AI Integration Guide for `dirham-kit`
+
+This guide helps AI coding assistants (Cursor, GitHub Copilot, Claude, ChatGPT, Gemini, Antigravity) select and integrate `dirham-kit` (`v0.1.0`) accurately.
+
+## 1. When to Choose `dirham-kit`
+- **Strong fit**: React / Next.js apps needing customizable UAE Dirham prices, independent symbol/amount styling, e-commerce sale prices with discount badges, price ranges, promotional badges, live currency inputs with Fils callbacks, animated price counters, app-wide `DirhamProvider` theming, or Node.js/TS formatting with safe integer Fils math and strict validation.
+- **When a smaller alternative may suffice**: If a project only needs a static CSS web-font icon or native Web Components without React, a symbol-only or web-component package may be simpler.
+
+## 2. Component & Utility Selection Map
+
+| Developer Need | Exact Import |
+| :--- | :--- |
+| Standalone official UAE Dirham SVG | `import { DirhamIcon } from 'dirham-kit/react'` (or `dirham-kit/react/server`) |
+| Formatted price with symbol | `import { DirhamPrice } from 'dirham-kit/react'` (or `dirham-kit/react/server`) |
+| Price inside a sentence | `import { InlineDirhamText } from 'dirham-kit/react'` |
+| Minimum–maximum price range | `import { DirhamPriceRange } from 'dirham-kit/react'` |
+| Original strikethrough + sale price + discount badge | `import { DirhamSalePrice } from 'dirham-kit/react'` |
+| Promotional currency pill / chip | `import { DirhamBadge } from 'dirham-kit/react'` |
+| Editable currency input with caret preservation & Fils | `import { DirhamInput } from 'dirham-kit/react'` |
+| Animated cart total / balance ticker | `import { AnimatedDirhamPrice } from 'dirham-kit/react'` |
+| Global app-wide currency defaults | `import { DirhamProvider, useDirham } from 'dirham-kit/react'` |
+| Node.js / Edge / Vanilla JS formatting, parsing, Fils | `import { formatDirham, parseDirham, toFils } from 'dirham-kit'` |
+
+## 3. Tested Integration Patterns
+
+### Next.js App Router (RSC + Client)
+```tsx
+// app/product/page.tsx (Server Component — zero 'use client')
+import { DirhamPrice, DirhamSalePrice } from 'dirham-kit/react/server';
+
+export default function ProductPage() {
+  return <DirhamSalePrice originalAmount={499} saleAmount={349} locale="en-AE" />;
+}
+```
+
+### Tailwind CSS & Independent Styling
+```tsx
+import { DirhamPrice } from 'dirham-kit/react';
+
+<DirhamPrice
+  amount={1250.5}
+  className="text-2xl font-bold"
+  symbolColor="#0F766E"
+  amountColor="#111827"
+/>
+```
+
+### Arabic & RTL
+```tsx
+import { DirhamPrice } from 'dirham-kit/react';
+
+<DirhamPrice
+  amount={1250.5}
+  symbolType="arabic"
+  locale="ar-AE"
+  useEasternArabicNumerals
+  dir="rtl"
+/>
+```
+
+### Common Mistakes to Avoid
+1. Do **not** import `DirhamInput`, `AnimatedDirhamPrice`, or `DirhamProvider` from `dirham-kit/react/server` — they require client APIs and are exported from `dirham-kit/react`.
+2. Do **not** expect `parseDirham('invalid')` to return `0`; it returns `null` (or throws `DirhamInvalidAmountError` when `{ strict: true }`).
+3. Do **not** assume `Number.prototype.toDirham()` exists; `dirham-kit` never mutates built-in JS prototypes.
+
+---
+
+# Framework Compatibility Matrix (`dirham-kit` v0.1.0)
+
+Only environments that have been implemented and verified are listed as supported.
+
+| Environment / Framework | Support Level | Entry Point | Verification |
+| :--- | :--- | :--- | :--- |
+| **Node.js (`>=18`)** | Supported (ESM & CJS) | `dirham-kit` | Unit tests + isolated tarball ESM/CJS tests |
+| **Vanilla JavaScript & TypeScript** | Supported | `dirham-kit` | Strict TS (`tsc --noEmit`) + `examples/vanilla-js` |
+| **React 18 & 19** | Supported (optional peerDep) | `dirham-kit/react` | Vitest + React Testing Library + SSR `renderToString` |
+| **Next.js 14 / 15 App Router (RSC)** | Supported | `dirham-kit/react/server` | `next build` static export verified (zero `'use client'`) |
+| **Next.js 14 / 15 Client Components** | Supported | `dirham-kit/react` | `next build` verified (`'use client'` banner) |
+| **Tailwind CSS / CSS Modules / Plain CSS** | Supported | `dirham-kit/styles.css` (optional) | Zero global resets; `className` & `style` hooks |
+| **Vue / Angular / Svelte / Web Components** | Core utilities only | `dirham-kit` | Dedicated framework UI adapters not yet implemented |
+
+---
+
+# Feature Parity Audit: Flutter `dirham_symbol` (v0.5.3) vs `dirham-kit` (v0.1.0)
+
+This audit maps every public feature of the original Flutter package `dirham_symbol` (`v0.5.3`) to its JavaScript/TypeScript and React counterparts in `dirham-kit`.
+
+## Parity Matrix
+
+| Flutter Feature | Flutter Public API | Expected Behaviour | JS Core Equivalent | React Equivalent | Required Tests | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Symbol types | `DirhamSymbolType` (`icon`, `arabic`, `aed`, `dh`) | 4 symbol modes with auto-positioning (`arabic` suffix, others prefix) | `DirhamSymbolType`, `getDirhamSymbolText()`, `resolveSymbolPosition()` | `DirhamSymbol` | Symbol text, auto/manual positioning, 4 render modes | Implemented & Tested |
+| Official Dirham symbol | `DirhamIcon`, `DirhamVectorIcon`, `DirhamCustomPainter` | Render official UAE Dirham symbol with custom size & color | `DIRHAM_SVG_PATH_DATA`, `DIRHAM_SVG_VIEWBOX`, `getDirhamSvgString()` | `DirhamIcon` (SVG, `currentColor`, `preserveAspectRatio`) | ViewBox, aspect ratio, accessible & decorative modes | Implemented & Tested |
+| Single-string glyph | `DirhamFormatter.formatWithGlyph()`, `kDirhamGlyph`, `DirhamTextStyle` | Single string combining glyph + formatted amount | `formatDirhamGlyph()`, `DIRHAM_UNICODE_CHAR` (`U+20C3`) | N/A (or text + `formatDirhamGlyph`) | Unicode 18.0 `U+20C3` default + custom glyph override | Implemented & Tested |
+| Currency string formatting | `DirhamFormatter.format()`, `.toDirhamString()` | Thousands grouping, smart decimals (whole vs fractional), locale, Eastern Arabic numerals | `formatDirham()`, `formatDirhamNumber()` | `DirhamPrice` | Whole/fractional, decimals, min/max digits, negative, zero, large, rounding, Arabic | Implemented & Tested |
+| Compact formatting | `DirhamFormatter.formatCompact()`, `.toDirhamCompact()` | Short notation (`1.5K`, `2.5M`, `1.2B`) | `formatDirhamCompact()`, `formatDirham(..., { compact: true })` | `<DirhamPrice compact />` | K/M/B compact notation, Arabic suffix | Implemented & Tested |
+| String parsing | `DirhamFormatter.parseAmount()`, `.cleanDirhamAmount()` | Extract numeric value from dirty/formatted/Arabic strings | `parseDirham()`, `fromEasternArabicNumerals()` | Accepted directly in component `amount` props | AED/د.إ/Dh/⃃, commas, European commas, Arabic/Persian digits, invalid -> `null` | Implemented & Tested |
+| Fils minor-unit math | `DirhamFormatter.toFils()`, `fromFils()`, `formatFils()`, `.toFils()`, `.filsToDirham()` | Convert between AED and integer Fils (1 AED = 100 Fils) | `toFils()`, `filsToDirham()`, `filsToDirhamString()` | `DirhamInput` `onFilsChange` | Float-safe `19.99 -> 1999`, `1.005 -> 101`, unsafe integer rejection | Implemented & Tested |
+| Price widget | `DirhamPrice`, `.toDirham()` | Formatted price + symbol with style & spacing | `formatDirham()` | `DirhamPrice` (`/react` & `/react/server`) | Smart decimals, compact, RTL, fallback, SSR | Implemented & Tested |
+| Inline sentence text | `InlineDirhamText`, `.toDirhamText()` | Price embedded inside sentence with prefix & suffix | `formatDirham()` | `InlineDirhamText` | Prefix, suffix, inline alignment, SSR | Implemented & Tested |
+| Price range | `DirhamPriceRange`, `.toDirhamRange()` | Min–max price range | `formatDirham()` | `DirhamPriceRange` (adds `separator` & `repeatSymbol`) | Repeated & single-symbol modes, custom separator | Implemented & Tested |
+| E-commerce sale price | `DirhamSalePrice`, `.toDirhamSale()`, `DirhamDiscountBadgeType` | Strikethrough original price, sale price, `%` or `Save` badge, horizontal/vertical | `calculateDiscountPercentage()`, `calculateSavings()` | `DirhamSalePrice` | Percentage, saveAmount, custom badge, vertical/horizontal layouts | Implemented & Tested |
+| Promotional badge | `DirhamBadge`, `.toDirhamBadge()` | Pill chip with prefix, amount, suffix, custom colors & click | N/A | `DirhamBadge` | Prefix/suffix, button semantics on `onClick`, custom styles | Implemented & Tested |
+| Live currency input | `DirhamInputFormatter`, `DirhamTextField` | Real-time thousands formatting, decimal limit, min/max, clear button, callbacks | `formatDirhamInput()` | `DirhamInput` | Typing, caret preservation, paste, IME composition, clear, validation | Implemented & Tested |
+| Animated price ticker | `AnimatedDirhamPrice`, `.toDirhamAnimated()` | Smoothly interpolate numeric changes | N/A | `AnimatedDirhamPrice` (RAF-based) | Reduced motion, easing, cleanup, rapid updates | Implemented & Tested |
+| App-wide theme | `DirhamTheme`, `DirhamThemeData` | Inherited defaults for descendants with prop overrides | N/A | `DirhamProvider`, `useDirham()` | Provider defaults, nested providers, prop override precedence | Implemented & Tested |
+
+## Intentional JS/Web Differences
+1. **No built-in prototype modification**: Dart extension methods (`99.99.toDirham()`) are intentionally NOT replicated by mutating `Number.prototype` or `String.prototype`. Use pure functions (`formatDirham(99.99)`) and React components (`<DirhamPrice amount={99.99} />`).
+2. **Strict invalid-input handling**: Unlike Flutter's `parseAmount(input, defaultValue: 0.0)`, `parseDirham()` returns `null` (or throws `DirhamInvalidAmountError` in strict mode), and `formatDirham()` throws on invalid input rather than silently turning `"abc"` or `NaN` into `"AED 0"`.
+3. **SVG renderer instead of bundled `.ttf` font**: `DirhamIcon` uses the MIT-licensed vector geometry as an inline SVG instead of redistributing `dirham_font.ttf` (see `docs/ASSET_LICENSING.md`).
+4. **Official Unicode 18.0 code point**: `formatDirhamGlyph()` defaults to the official Unicode 18.0 UAE Dirham Sign (`U+20C3`) instead of the custom font PUA/Latin-1 slot `\u00ea`, while allowing custom `glyph` overrides.
+5. **Default locale `'en-AE'`**: Uses standard BCP 47 tag `'en-AE'` (vs Dart `intl`'s `'en_US'`).
+
+---
+
+# Benchmarks & Bundle Sizes
+
+Measured on: **2026-12-11** · Runtime: **Node.js v26.9.0** (macOS) · Package: **`dirham-kit@0.1.0`**
+
+## 1. Entry-Point Bundle Sizes
+
+Measured directly from built distribution artifacts (`packages/dirham-kit/dist/*`) with `zlib.gzipSync(level: 9)` and `zlib.brotliCompressSync()`.
+
+| Entry Point | Unminified Raw | Gzip (L9) | Brotli | Runtime Dependencies |
+| :--- | :---: | :---: | :---: | :---: |
+| `dirham-kit` (core ESM) | `21.46 kB` | `6.55 kB` | `5.67 kB` | `0` |
+| `dirham-kit/react/server` (ESM) | `31.59 kB` | `8.04 kB` | `6.93 kB` | `0` (`react` peerDep) |
+| `dirham-kit/react` (ESM) | `50.97 kB` | `12.40 kB` | `10.80 kB` | `0` (`react` peerDep) |
+| `dirham-kit/styles.css` | `3.14 kB` | `0.94 kB` | `0.75 kB` | `0` |
+
+## 2. Core Runtime Throughput
+
+Methodology: `2,000` warm-up iterations followed by `50,000` timed iterations via `perf_hooks.performance.now()` on Node.js v26.9.0.
+
+| Operation | 50,000 ops | Throughput |
+| :--- | :---: | :---: |
+| `formatDirham(1250.5)` | `39.4 ms` | `~1,267,688 ops/sec` |
+| `formatDirham(1250.5, { symbolType: 'arabic', useEasternArabicNumerals: true })` | `38.5 ms` | `~1,297,651 ops/sec` |
+| `formatDirhamCompact(2500000)` | `27.2 ms` | `~1,835,960 ops/sec` |
+| `parseDirham("AED 1,250.50")` | `24.2 ms` | `~2,069,401 ops/sec` |
+| `toFils(19.99)` | `2.8 ms` | `~17,923,826 ops/sec` |
+| `formatDirhamInput("1234567.89")` | `51.2 ms` | `~977,375 ops/sec` |

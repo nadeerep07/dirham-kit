@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nadeerep07.github.io/dirham-kit/sitemap.xml

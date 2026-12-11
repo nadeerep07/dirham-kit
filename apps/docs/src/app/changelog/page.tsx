@@ -1,0 +1,25 @@
+import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/docs-data';
+
+export const metadata: Metadata = {
+  title: 'Changelog — Dirham Kit',
+  description: 'Release history and semantic versioning changelog for dirham-kit.',
+  alternates: { canonical: `${SITE_URL}/changelog` },
+};
+
+export default function ChangelogPage() {
+  return (
+    <div className="container" style={{ padding: '2.5rem 1.25rem 4rem', maxWidth: 820 }}>
+      <h1 style={{ marginTop: 0 }}>Changelog</h1>
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>v0.1.0 — 2026-12-11 (Initial Prerelease)</h2>
+        <ul>
+          <li>Framework-independent TypeScript core: formatting, parsing, Fils arithmetic, input formatter, discount &amp; savings math, SVG generator, Unicode 18.0 (<code>U+20C3</code>).</li>
+          <li>Full React suite: <code>DirhamIcon</code>, <code>DirhamSymbol</code>, <code>DirhamPrice</code>, <code>InlineDirhamText</code>, <code>DirhamPriceRange</code>, <code>DirhamSalePrice</code>, <code>DirhamBadge</code>, <code>DirhamInput</code>, <code>AnimatedDirhamPrice</code>, <code>DirhamProvider</code>, <code>useDirham</code>.</li>
+          <li>Dedicated Next.js App Router RSC entry (<code>dirham-kit/react/server</code>) and optional scoped CSS (<code>dirham-kit/styles.css</code>).</li>
+          <li>Independent typography &amp; color customization (<code>symbolColor</code>, <code>amountColor</code>, <code>fontFamily</code>, <code>verticalAlign</code>).</li>
+        </ul>
+      </div>
+    </div>
+  );
+}

@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs:dev": "pnpm --filter dirham-kit-docs dev",
-    "docs:build": "pnpm --filter dirham-kit-docs build",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:build": "node scripts/sync-docs.mjs && pnpm --filter dirham-kit-docs build",
     "pack:check": "pnpm --filter dirham-kit pack --pack-destination ../../.pack-check",
     "changeset": "changeset",
     "version-packages": "changeset version"

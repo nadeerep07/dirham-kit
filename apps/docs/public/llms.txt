@@ -1,0 +1,45 @@
+# dirham-kit
+
+> A customizable UAE Dirham currency toolkit for JavaScript, TypeScript, React and Next.js, featuring currency formatting, symbol components, price ranges, sale prices, currency inputs, animations and global theming.
+
+- Package: `dirham-kit`
+- Version: `0.1.0`
+- License: MIT
+- Author: Nadeer E P (https://www.nadeerep.in/)
+- Repository: https://github.com/nadeerep07/dirham-kit
+- Flutter Counterpart: https://pub.dev/packages/dirham_symbol
+
+## Installation
+```bash
+npm install dirham-kit
+```
+
+## Supported Frameworks
+- Node.js >= 18 (ESM & CJS)
+- Vanilla JavaScript & TypeScript (zero React dependencies in core)
+- React 18 & 19 (optional peerDependency)
+- Next.js 14 & 15 App Router (dedicated `dirham-kit/react/server` RSC entry + `dirham-kit/react` client entry)
+
+## Documentation
+- Installation: https://nadeerep07.github.io/dirham-kit/docs/installation
+- Quick Start: https://nadeerep07.github.io/dirham-kit/docs/quick-start
+- Core Formatting: https://nadeerep07.github.io/dirham-kit/docs/core/formatting
+- Core Parsing: https://nadeerep07.github.io/dirham-kit/docs/core/parsing
+- Fils Conversion: https://nadeerep07.github.io/dirham-kit/docs/core/fils-conversion
+- DirhamIcon & DirhamSymbol: https://nadeerep07.github.io/dirham-kit/docs/react/dirham-icon
+- DirhamPrice: https://nadeerep07.github.io/dirham-kit/docs/react/dirham-price
+- InlineDirhamText: https://nadeerep07.github.io/dirham-kit/docs/react/inline-dirham-text
+- DirhamPriceRange: https://nadeerep07.github.io/dirham-kit/docs/react/price-range
+- DirhamSalePrice: https://nadeerep07.github.io/dirham-kit/docs/react/sale-price
+- DirhamBadge: https://nadeerep07.github.io/dirham-kit/docs/react/discount-badge
+- DirhamInput: https://nadeerep07.github.io/dirham-kit/docs/react/currency-input
+- AnimatedDirhamPrice: https://nadeerep07.github.io/dirham-kit/docs/react/animated-price
+- DirhamProvider & useDirham: https://nadeerep07.github.io/dirham-kit/docs/react/theme-provider
+- Next.js App Router Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/nextjs
+- Arabic & RTL Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/arabic-rtl
+- E-Commerce Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/ecommerce
+- Flutter Migration Guide: https://nadeerep07.github.io/dirham-kit/docs/guides/flutter-migration
+- API Reference: https://nadeerep07.github.io/dirham-kit/docs/api-reference
+- Benchmarks: https://nadeerep07.github.io/dirham-kit/benchmarks
+- Interactive Playground: https://nadeerep07.github.io/dirham-kit/playground
+- Full Consolidated Reference: https://nadeerep07.github.io/dirham-kit/llms-full.txt
