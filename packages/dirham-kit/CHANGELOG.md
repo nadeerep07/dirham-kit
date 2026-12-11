@@ -3,6 +3,18 @@
 All notable changes to `dirham-kit` will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-11 (Pending Release)
+
+### Added
+- **HTML Attribute Passthrough**: `DirhamPrice`, `DirhamSymbol`, `InlineDirhamText`, `DirhamPriceRange`, `DirhamSalePrice`, and `DirhamBadge` now forward native HTML attributes (`id`, `title`, `data-testid`, `data-*`, `aria-*`, `role`, `tabIndex`, etc.) to their root element without leaking internal configuration props.
+- **Currency Input Decimal Padding**: Added `padDecimals` and `formatOnBlur` props to `DirhamInput` so controlled and uncontrolled inputs can display fixed trailing zeros (e.g. `1250.5` -> `"1,250.50"`) without disrupting caret position while actively typing.
+- **Shared Type Re-exports**: Re-exported `DirhamSymbolType`, `DirhamSymbolPosition`, `DirhamRoundingMode`, `DirhamDiscountBadgeType`, `DirhamInputValue`, `DirhamHtmlAttributes`, and `FormatDirhamOptions` from both `dirham-kit/react` and `dirham-kit/react/server`.
+- **Consistent Server Component Exports**: `dirham-kit/react/server` now declares canonical `DirhamPrice`, `InlineDirhamText`, `DirhamPriceRange`, `DirhamSalePrice`, and `DirhamBadge` functions alongside explicit `Server*` aliases.
+
+### Fixed
+- **SSR-Safe Layout Effect**: Replaced direct `React.useLayoutEffect` in `DirhamInput` with an isomorphic layout effect (`useLayoutEffect` on client, `useEffect` on server) to eliminate React 18 SSR warnings while preserving client caret restoration.
+- **Controlled Negative Typing**: Fixed `DirhamInput` preserving a lone `"-"` while typing negative numbers in controlled mode when `allowNegative` is enabled.
+
 ## [0.1.1] - 2026-12-11
 
 ### Changed

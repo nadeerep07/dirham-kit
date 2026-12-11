@@ -2,7 +2,11 @@ import * as React from 'react';
 import type { DirhamInputValue } from '../types';
 import { useDirhamConfig } from './context';
 import { renderDirhamPrice } from './DirhamPrice';
-import type { DirhamConfig, DirhamPriceCommonProps } from './types';
+import {
+  splitConfigAndHtmlProps,
+  type DirhamConfig,
+  type DirhamPriceCommonProps,
+} from './types';
 
 export interface DirhamBadgeProps extends DirhamPriceCommonProps {
   /** Numeric amount or parseable currency string. */
@@ -45,9 +49,10 @@ export function renderDirhamBadge(
     onClick,
     dir,
     'aria-label': ariaLabel,
-    ...restConfig
+    ...rest
   } = props;
 
+  const { configProps, htmlProps } = splitConfigAndHtmlProps(rest);
   const resolvedTextColor = textColor ?? color ?? '#006633';
   const resolvedBorder =
     border ?? (borderColor ? `1px solid ${borderColor}` : '1px solid rgba(0, 122, 61, 0.24)');
@@ -77,7 +82,7 @@ export function renderDirhamBadge(
       ) : null}
       {renderDirhamPrice(
         {
-          ...restConfig,
+          ...configProps,
           amount,
           color: resolvedTextColor,
           className: undefined,
@@ -94,6 +99,7 @@ export function renderDirhamBadge(
   if (onClick) {
     return (
       <button
+        {...htmlProps}
         type="button"
         className={rootClassName}
         style={rootStyle}
@@ -107,7 +113,13 @@ export function renderDirhamBadge(
   }
 
   return (
-    <span className={rootClassName} style={rootStyle} dir={dir} aria-label={ariaLabel}>
+    <span
+      {...htmlProps}
+      className={rootClassName}
+      style={rootStyle}
+      dir={dir}
+      aria-label={ariaLabel}
+    >
       {content}
     </span>
   );

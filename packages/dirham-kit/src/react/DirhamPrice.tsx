@@ -6,7 +6,11 @@ import { resolveSymbolPosition } from '../symbol';
 import type { DirhamInputValue } from '../types';
 import { useDirhamConfig } from './context';
 import { DirhamSymbol } from './DirhamSymbol';
-import type { DirhamConfig, DirhamPriceCommonProps } from './types';
+import {
+  splitConfigAndHtmlProps,
+  type DirhamConfig,
+  type DirhamPriceCommonProps,
+} from './types';
 
 export interface DirhamPriceProps extends DirhamPriceCommonProps {
   /** Numeric amount or parseable currency string. */
@@ -40,10 +44,11 @@ export function renderDirhamPrice(
     fallback,
     dir,
     'aria-label': ariaLabel,
-    ...restConfig
+    ...rest
   } = props;
 
-  const cfg = mergeConfig(providerConfig, restConfig);
+  const { configProps, htmlProps } = splitConfigAndHtmlProps(rest);
+  const cfg = mergeConfig(providerConfig, configProps);
   const symbolType = cfg.symbolType ?? 'icon';
   const locale = cfg.locale ?? DEFAULT_LOCALE;
   const symbolPosition = resolveSymbolPosition(symbolType, cfg.symbolPosition);
@@ -51,7 +56,11 @@ export function renderDirhamPrice(
   const parsed = parseDirham(amount, { locale });
   if (parsed === null) {
     if (fallback !== undefined) {
-      return React.createElement(as, { className: cfg.className, style: cfg.style }, fallback);
+      return React.createElement(
+        as,
+        { ...htmlProps, className: cfg.className, style: cfg.style },
+        fallback,
+      );
     }
     // Throw consistent DirhamInvalidAmountError via formatDirhamNumber
     formatDirhamNumber(amount, { locale });
@@ -103,17 +112,18 @@ export function renderDirhamPrice(
       size={cfg.symbolSize}
       color={resolvedSymbolColor}
       verticalAlign={cfg.verticalAlign}
-      className={[providerConfig.symbolClassName, props.symbolClassName]
-        .filter(Boolean)
-        .join(' ') || undefined}
+      className={
+        [providerConfig.symbolClassName, props.symbolClassName].filter(Boolean).join(' ') ||
+        undefined
+      }
       style={{ ...providerConfig.symbolStyle, ...props.symbolStyle }}
       decorative
     />
   );
 
-  const amountClass = [providerConfig.amountClassName, props.amountClassName]
-    .filter(Boolean)
-    .join(' ') || undefined;
+  const amountClass =
+    [providerConfig.amountClassName, props.amountClassName].filter(Boolean).join(' ') ||
+    undefined;
 
   const amountStyleMerged: React.CSSProperties | undefined =
     providerConfig.amountStyle || props.amountStyle || cfg.amountColor
@@ -132,6 +142,7 @@ export function renderDirhamPrice(
   const Tag = as;
   return (
     <Tag
+      {...htmlProps}
       className={rootClassName}
       style={rootStyle}
       dir={resolvedDir}

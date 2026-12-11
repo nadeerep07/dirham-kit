@@ -2,12 +2,16 @@
 
 import * as React from 'react';
 import { DEFAULT_LOCALE } from '../constants';
+import { toFils } from '../fils';
 import { formatDirhamInput } from '../input';
 import { parseDirham } from '../parse';
 import { resolveSymbolPosition } from '../symbol';
 import type { DirhamInputValue, DirhamSymbolPosition, DirhamSymbolType } from '../types';
 import { useDirhamConfig } from './context';
 import { DirhamSymbol } from './DirhamSymbol';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 export interface DirhamInputProps
   extends Omit<
@@ -28,6 +32,18 @@ export interface DirhamInputProps
   locale?: string;
   /** Maximum decimal places allowed. Defaults to `2`. */
   decimalDigits?: number;
+  /**
+   * Pad trailing decimal zeros up to `decimalDigits` (e.g. `1250.5` -> `"1,250.50"`)
+   * on initial render, controlled numeric updates when blurred, and on blur.
+   * Never forces padding while actively typing so caret positioning stays smooth.
+   * Defaults to `false`.
+   */
+  padDecimals?: boolean;
+  /**
+   * Format the current numeric value with fixed `decimalDigits` padding when the input loses focus.
+   * Defaults to `false`.
+   */
+  formatOnBlur?: boolean;
   /** Allow negative amounts. Defaults to `false`. */
   allowNegative?: boolean;
   /** Minimum valid amount (sets invalid state when below). */
@@ -77,15 +93,42 @@ function getLocaleSeparators(locale: string): { thousand: string; decimal: strin
   }
 }
 
+function addGrouping(integerDigits: string, separator: string): string {
+  if (integerDigits.length <= 3) return integerDigits;
+  return integerDigits.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+}
+
+function formatPaddedNumeric(
+  numeric: number,
+  decimalDigits: number,
+  thousandSeparator: string,
+  decimalSeparator: string,
+): string {
+  const safeDigits = Math.max(0, Math.trunc(decimalDigits));
+  const isNeg = numeric < 0;
+  const fixed = Math.abs(numeric).toFixed(safeDigits);
+  const [intPart = '0', decPart] = fixed.split('.');
+  const grouped = addGrouping(intPart, thousandSeparator);
+  return `${isNeg ? '-' : ''}${grouped}${decPart !== undefined ? `${decimalSeparator}${decPart}` : ''}`;
+}
+
 function formatInitialValue(
   val: DirhamInputValue | null | undefined,
   decimalDigits: number,
   thousandSeparator: string,
   decimalSeparator: string,
   allowNegative: boolean,
+  padDecimals: boolean,
+  locale: string,
 ): string {
   if (val === null || val === undefined || val === '') {
     return '';
+  }
+  if (padDecimals) {
+    const parsed = parseDirham(val, { locale });
+    if (parsed !== null && (allowNegative || parsed >= 0)) {
+      return formatPaddedNumeric(parsed, decimalDigits, thousandSeparator, decimalSeparator);
+    }
   }
   const raw = typeof val === 'number' ? String(val) : val;
   const res = formatDirhamInput(raw, {
@@ -99,7 +142,8 @@ function formatInitialValue(
 
 /**
  * Accessible, customizable UAE Dirham currency input with live thousands formatting,
- * smart caret preservation, IME composition support, paste handling, and mobile decimal keyboard.
+ * smart caret preservation, optional decimal padding (`padDecimals`, `formatOnBlur`),
+ * IME composition support, paste handling, and mobile decimal keyboard.
  */
 export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
   function DirhamInput(
@@ -111,6 +155,8 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
       symbolSize = '1em',
       locale,
       decimalDigits = 2,
+      padDecimals = false,
+      formatOnBlur = false,
       allowNegative = false,
       minAmount,
       maxAmount,
@@ -134,6 +180,8 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
       onChange,
       onValueChange,
       onFilsChange,
+      onFocus,
+      onBlur,
       onCompositionStart,
       onCompositionEnd,
       onPaste,
@@ -158,6 +206,7 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
     const activeDecimalSep = decimalSeparator ?? localeSeps.decimal;
 
     const isControlled = value !== undefined;
+    const [isFocused, setIsFocused] = React.useState<boolean>(false);
     const [internalText, setInternalText] = React.useState<string>(() =>
       formatInitialValue(
         isControlled ? value : defaultValue,
@@ -165,6 +214,8 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
         activeThousandSep,
         activeDecimalSep,
         allowNegative,
+        padDecimals,
+        effectiveLocale,
       ),
     );
 
@@ -175,17 +226,20 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
     // Sync controlled value changes from parent
     const controlledFormatted = React.useMemo(() => {
       if (!isControlled) return null;
-      if (value === null || value === '') return '';
-      // If parent passed the same numeric value currently displayed (e.g. while user typed "100."), preserve internal string
-      const currentParsed = parseDirham(internalText, { locale: effectiveLocale });
-      const incomingParsed = parseDirham(value, { locale: effectiveLocale });
-      if (
-        currentParsed !== null &&
-        incomingParsed !== null &&
-        currentParsed === incomingParsed &&
-        typeof value === 'number'
-      ) {
-        return internalText;
+      if (value === null || value === '') {
+        // Preserve lone "-" while user is actively typing a negative amount
+        if (isFocused && allowNegative && internalText === '-') {
+          return '-';
+        }
+        return '';
+      }
+      // While focused and parent echoes the same numeric value (e.g. user typed "100." or "100.5"),
+      // preserve the user's in-progress string so caret position is never disrupted.
+      if (isFocused && typeof value === 'number') {
+        const currentParsed = parseDirham(internalText, { locale: effectiveLocale });
+        if (currentParsed !== null && currentParsed === value) {
+          return internalText;
+        }
       }
       return formatInitialValue(
         value,
@@ -193,9 +247,12 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
         activeThousandSep,
         activeDecimalSep,
         allowNegative,
+        padDecimals && !isFocused,
+        effectiveLocale,
       );
     }, [
       isControlled,
+      isFocused,
       value,
       internalText,
       effectiveLocale,
@@ -203,12 +260,13 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
       activeThousandSep,
       activeDecimalSep,
       allowNegative,
+      padDecimals,
     ]);
 
     const displayValue = isControlled ? (controlledFormatted ?? '') : internalText;
 
-    // Restore caret position after React updates the input value
-    React.useLayoutEffect(() => {
+    // Restore caret position after React updates the input value (SSR-safe on React 18 & 19)
+    useIsomorphicLayoutEffect(() => {
       const el = inputRef.current;
       const target = pendingCaretRef.current;
       if (el && target !== null && document.activeElement === el) {
@@ -262,6 +320,45 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
       }
 
       applyFormattedEdit(raw, caret);
+    };
+
+    const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+      setIsFocused(true);
+      onFocus?.(e);
+    };
+
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+      setIsFocused(false);
+
+      if ((padDecimals || formatOnBlur) && !readOnly && !disabled) {
+        if (displayValue === '-') {
+          setInternalText('');
+          onChange?.('', null);
+          onValueChange?.(null);
+          onFilsChange?.(null);
+        } else if (displayValue.length > 0) {
+          const parsed = parseDirham(displayValue, { locale: effectiveLocale });
+          if (parsed !== null) {
+            const padded = formatPaddedNumeric(
+              parsed,
+              decimalDigits,
+              activeThousandSep,
+              activeDecimalSep,
+            );
+            if (padded !== displayValue) {
+              setInternalText(padded);
+              onChange?.(padded, parsed);
+              try {
+                onFilsChange?.(toFils(parsed));
+              } catch {
+                // Keep existing Fils value if out of safe range
+              }
+            }
+          }
+        }
+      }
+
+      onBlur?.(e);
     };
 
     const handleCompositionStart = (e: React.CompositionEvent<HTMLInputElement>) => {
@@ -366,6 +463,8 @@ export const DirhamInput = React.forwardRef<HTMLInputElement, DirhamInputProps>(
               ...inputStyle,
             }}
             onChange={handleInputChange}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
             onCompositionStart={handleCompositionStart}
             onCompositionEnd={handleCompositionEnd}
             onPaste={handlePaste}

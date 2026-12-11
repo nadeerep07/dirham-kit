@@ -7,7 +7,11 @@ import type { DirhamInputValue } from '../types';
 import { useDirhamConfig } from './context';
 import { mergeConfig, renderDirhamPrice } from './DirhamPrice';
 import { DirhamSymbol } from './DirhamSymbol';
-import type { DirhamConfig, DirhamPriceCommonProps } from './types';
+import {
+  splitConfigAndHtmlProps,
+  type DirhamConfig,
+  type DirhamPriceCommonProps,
+} from './types';
 
 export interface DirhamPriceRangeProps extends DirhamPriceCommonProps {
   /** Minimum amount in the range. */
@@ -41,10 +45,11 @@ export function renderDirhamPriceRange(
     fallback,
     dir,
     'aria-label': ariaLabel,
-    ...restConfig
+    ...rest
   } = props;
 
-  const cfg = mergeConfig(providerConfig, restConfig);
+  const { configProps, htmlProps } = splitConfigAndHtmlProps(rest);
+  const cfg = mergeConfig(providerConfig, configProps);
   const symbolType = cfg.symbolType ?? 'icon';
   const locale = cfg.locale ?? DEFAULT_LOCALE;
   const symbolPosition = resolveSymbolPosition(symbolType, cfg.symbolPosition);
@@ -55,7 +60,7 @@ export function renderDirhamPriceRange(
   if (parsedMin === null || parsedMax === null) {
     if (fallback !== undefined) {
       return (
-        <span className={cfg.className} style={cfg.style}>
+        <span {...htmlProps} className={cfg.className} style={cfg.style}>
           {fallback}
         </span>
       );
@@ -70,6 +75,7 @@ export function renderDirhamPriceRange(
     alignItems: 'baseline',
     gap: gapVal,
     fontVariantNumeric: 'tabular-nums',
+    ...(cfg.fontFamily !== undefined ? { fontFamily: cfg.fontFamily } : null),
     ...(cfg.fontSize !== undefined ? { fontSize: cfg.fontSize } : null),
     ...(cfg.fontWeight !== undefined ? { fontWeight: cfg.fontWeight } : null),
     ...(cfg.color !== undefined ? { color: cfg.color } : null),
@@ -83,11 +89,17 @@ export function renderDirhamPriceRange(
 
   if (repeatSymbol) {
     return (
-      <span className={rootClassName} style={rootStyle} dir={dir} aria-label={ariaLabel}>
+      <span
+        {...htmlProps}
+        className={rootClassName}
+        style={rootStyle}
+        dir={dir}
+        aria-label={ariaLabel}
+      >
         {prefix !== undefined && prefix !== null ? <span>{prefix}</span> : null}
         {renderDirhamPrice(
           {
-            ...restConfig,
+            ...configProps,
             amount: minAmount,
             className: undefined,
             style: undefined,
@@ -99,7 +111,7 @@ export function renderDirhamPriceRange(
         </span>
         {renderDirhamPrice(
           {
-            ...restConfig,
+            ...configProps,
             amount: maxAmount,
             className: undefined,
             style: undefined,
@@ -131,15 +143,22 @@ export function renderDirhamPriceRange(
     <DirhamSymbol
       type={symbolType}
       size={cfg.symbolSize}
-      color={cfg.symbolStyle?.color ?? cfg.color}
+      color={cfg.symbolStyle?.color ?? cfg.symbolColor ?? cfg.color}
+      verticalAlign={cfg.verticalAlign}
       className={cfg.symbolClassName}
       style={cfg.symbolStyle}
       decorative
     />
   );
 
+  const amountStyleMerged =
+    cfg.amountStyle || cfg.amountColor
+      ? { ...(cfg.amountColor ? { color: cfg.amountColor } : null), ...cfg.amountStyle }
+      : undefined;
+
   return (
     <span
+      {...htmlProps}
       className={rootClassName}
       style={rootStyle}
       dir={dir ?? (symbolType === 'arabic' ? 'auto' : undefined)}
@@ -147,13 +166,13 @@ export function renderDirhamPriceRange(
     >
       {prefix !== undefined && prefix !== null ? <span>{prefix}</span> : null}
       {symbolPosition === 'prefix' ? symbolNode : null}
-      <span className={cfg.amountClassName} style={cfg.amountStyle}>
+      <span className={cfg.amountClassName} style={amountStyleMerged}>
         {formattedMin}
       </span>
       <span className="dirham-price-range__separator" aria-hidden="true">
         {separator}
       </span>
-      <span className={cfg.amountClassName} style={cfg.amountStyle}>
+      <span className={cfg.amountClassName} style={amountStyleMerged}>
         {formattedMax}
       </span>
       {symbolPosition === 'suffix' ? symbolNode : null}

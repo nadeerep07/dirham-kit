@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useDirhamConfig } from './context';
 import { renderDirhamPrice, type DirhamPriceProps } from './DirhamPrice';
-import type { DirhamConfig } from './types';
+import { splitConfigAndHtmlProps, type DirhamConfig } from './types';
 
 export interface InlineDirhamTextProps extends Omit<DirhamPriceProps, 'as'> {
   /** Text or element rendered before the inline price. */
@@ -21,19 +21,25 @@ export function renderInlineDirhamText(
   const {
     prefix,
     suffix,
+    amount,
+    fallback,
     className,
     style,
     priceClassName,
     priceStyle,
+    fontFamily,
     fontSize,
     fontWeight,
     color,
     dir,
-    ...priceProps
+    ...rest
   } = props;
+
+  const { configProps, htmlProps } = splitConfigAndHtmlProps(rest);
 
   const rootStyle: React.CSSProperties = {
     display: 'inline',
+    ...(fontFamily !== undefined ? { fontFamily } : null),
     ...(fontSize !== undefined ? { fontSize } : null),
     ...(fontWeight !== undefined ? { fontWeight } : null),
     ...(color !== undefined ? { color } : null),
@@ -42,6 +48,7 @@ export function renderInlineDirhamText(
 
   return (
     <span
+      {...htmlProps}
       className={className ? `dirham-inline-text ${className}` : 'dirham-inline-text'}
       style={rootStyle}
       dir={dir}
@@ -49,7 +56,9 @@ export function renderInlineDirhamText(
       {prefix !== undefined && prefix !== null ? <>{prefix} </> : null}
       {renderDirhamPrice(
         {
-          ...priceProps,
+          ...configProps,
+          amount,
+          fallback,
           className: priceClassName,
           style: priceStyle,
           color,

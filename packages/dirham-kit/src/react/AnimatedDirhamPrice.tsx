@@ -9,7 +9,7 @@ import { renderDirhamPrice, type DirhamPriceProps } from './DirhamPrice';
 export type DirhamEasingPreset = 'linear' | 'easeOutCubic' | 'easeOutQuart' | 'easeInOutCubic';
 export type DirhamEasing = DirhamEasingPreset | ((t: number) => number);
 
-export interface AnimatedDirhamPriceProps extends DirhamPriceProps {
+export interface AnimatedDirhamPriceProps extends Omit<DirhamPriceProps, 'onAnimationEnd'> {
   /** Target numeric amount to animate toward. */
   amount: DirhamInputValue;
   /** Optional starting value for the initial mount animation. */

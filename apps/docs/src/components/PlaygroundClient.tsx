@@ -76,6 +76,7 @@ export function PlaygroundClient() {
   const [badgeType, setBadgeType] = React.useState<'percentage' | 'saveAmount'>('percentage');
   const [inputVal, setInputVal] = React.useState<number | null>(1250.5);
   const [inputFils, setInputFils] = React.useState<number | null>(125050);
+  const [padDecimals, setPadDecimals] = React.useState<boolean>(true);
   const [animatedAmount, setAnimatedAmount] = React.useState<number>(1250.5);
 
   const resolvedDecimals =
@@ -523,11 +524,21 @@ export function PlaygroundClient() {
                   symbolType={symbolType}
                   symbolPosition={symbolPosition}
                   locale={locale}
+                  padDecimals={padDecimals}
+                  formatOnBlur={padDecimals}
                   showClearButton
                   aria-label="Playground currency input"
                   onValueChange={setInputVal}
                   onFilsChange={setInputFils}
                 />
+                <label style={{ display: 'flex', gap: 6, fontSize: '0.82rem' }}>
+                  <input
+                    type="checkbox"
+                    checked={padDecimals}
+                    onChange={(e) => setPadDecimals(e.target.checked)}
+                  />
+                  padDecimals &amp; formatOnBlur
+                </label>
                 <div style={{ fontSize: '0.84rem', opacity: 0.75 }}>
                   Parsed AED: <strong>{inputVal ?? 'null'}</strong> · Fils:{' '}
                   <strong>{inputFils ?? 'null'}</strong>

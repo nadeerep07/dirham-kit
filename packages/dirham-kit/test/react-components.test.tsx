@@ -15,8 +15,11 @@ import {
   DirhamSymbol,
   InlineDirhamText,
   useDirham,
+  type DirhamSymbolPosition,
+  type DirhamSymbolType,
 } from '../src/react/index';
 import * as ServerReact from '../src/react/server';
+import type { DirhamSymbolPosition as ServerSymbolPosition } from '../src/react/server';
 
 describe('DirhamIcon & DirhamSymbol', () => {
   it('renders accessible official SVG icon with preserveAspectRatio and currentColor', () => {
@@ -268,22 +271,119 @@ describe('AnimatedDirhamPrice', () => {
   });
 });
 
-describe('React SSR & Server-safe entry', () => {
-  it('renders static components via renderToString without provider or browser APIs', () => {
+describe('React SSR, Server-safe entry, HTML passthrough, and padDecimals', () => {
+  it('forwards native HTML attributes (id, title, data-*, aria-*) without leaking config props', () => {
+    render(
+      <div>
+        <DirhamPrice
+          amount={1250.5}
+          id="price-1"
+          title="Total price"
+          data-testid="price-node"
+          data-currency="AED"
+          symbolType="aed"
+        />
+        <DirhamSymbol type="aed" data-testid="sym-node" title="AED symbol" />
+        <InlineDirhamText prefix="From" amount={99} data-testid="inline-node" id="inline-1" />
+        <DirhamPriceRange minAmount={10} maxAmount={20} data-testid="range-node" />
+        <DirhamSalePrice originalAmount={200} saleAmount={150} data-testid="sale-node" />
+        <DirhamBadge amount={50} data-testid="badge-node" title="Promo" />
+      </div>,
+    );
+
+    const priceEl = screen.getByTestId('price-node');
+    expect(priceEl).toHaveAttribute('id', 'price-1');
+    expect(priceEl).toHaveAttribute('title', 'Total price');
+    expect(priceEl).toHaveAttribute('data-currency', 'AED');
+    expect(priceEl).toHaveAttribute('aria-label', '1,250.50 UAE Dirhams');
+    expect(priceEl).not.toHaveAttribute('symbolType');
+
+    expect(screen.getByTestId('sym-node')).toHaveAttribute('title', 'AED symbol');
+    expect(screen.getByTestId('inline-node')).toHaveAttribute('id', 'inline-1');
+    expect(screen.getByTestId('range-node')).toBeInTheDocument();
+    expect(screen.getByTestId('sale-node')).toBeInTheDocument();
+    expect(screen.getByTestId('badge-node')).toHaveAttribute('title', 'Promo');
+  });
+
+  it('supports padDecimals and formatOnBlur on DirhamInput without disrupting active typing', async () => {
+    const user = userEvent.setup();
+    const onFilsChange = vi.fn();
+
+    function ControlledWrapper() {
+      const [val, setVal] = React.useState<number | null>(1250.5);
+      return (
+        <DirhamInput
+          aria-label="Padded amount"
+          value={val}
+          padDecimals
+          formatOnBlur
+          allowNegative
+          onValueChange={setVal}
+          onFilsChange={onFilsChange}
+        />
+      );
+    }
+
+    render(<ControlledWrapper />);
+    const input = screen.getByLabelText('Padded amount') as HTMLInputElement;
+
+    // Initial blurred controlled numeric value 1250.5 pads to "1,250.50"
+    expect(input.value).toBe('1,250.50');
+
+    // Focus, clear, type "-42.5" — stays "-42.5" while typing, pads to "-42.50" on blur
+    await user.clear(input);
+    await user.type(input, '-42.5');
+    expect(input.value).toBe('-42.5');
+    expect(onFilsChange).toHaveBeenLastCalledWith(-4250);
+
+    fireEvent.blur(input);
+    expect(input.value).toBe('-42.50');
+    expect(onFilsChange).toHaveBeenLastCalledWith(-4250);
+
+    // Paste Arabic numerals and blur
+    await user.clear(input);
+    fireEvent.focus(input);
+    fireEvent.paste(input, {
+      clipboardData: {
+        getData: () => '١٢٥٠٫٥',
+      },
+    });
+    expect(input.value).toBe('1,250.5');
+    fireEvent.blur(input);
+    expect(input.value).toBe('1,250.50');
+    expect(onFilsChange).toHaveBeenLastCalledWith(125050);
+  });
+
+  it('re-exports shared types and consistent server component aliases', () => {
+    const pos: DirhamSymbolPosition = 'prefix';
+    const srvPos: ServerSymbolPosition = pos;
+    const symType: DirhamSymbolType = 'icon';
+    expect(srvPos).toBe('prefix');
+    expect(symType).toBe('icon');
+    expect(ServerReact.DirhamPrice).toBe(ServerReact.ServerDirhamPrice);
+    expect(ServerReact.DirhamBadge).toBe(ServerReact.ServerDirhamBadge);
+  });
+
+  it('renders static components and DirhamInput via renderToString without provider or SSR errors', () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const html = renderToString(
       <div>
         <ServerReact.DirhamIcon size={20} />
-        <ServerReact.DirhamPrice amount={1250.5} symbolType="icon" />
+        <ServerReact.DirhamPrice amount={1250.5} symbolType="icon" data-testid="ssr-price" />
         <ServerReact.InlineDirhamText prefix="Total:" amount={99} suffix="AED" />
         <ServerReact.DirhamPriceRange minAmount={50} maxAmount={200} />
         <ServerReact.DirhamSalePrice originalAmount={300} saleAmount={210} />
         <ServerReact.DirhamBadge amount={75} prefix="Cashback" />
+        <DirhamInput defaultValue={1250.5} padDecimals aria-label="SSR input" />
       </div>,
     );
+    errSpy.mockRestore();
 
     expect(html).toContain('1,250.50');
+    expect(html).toContain('data-testid="ssr-price"');
     expect(html).toContain('viewBox="144 250 1196 1023"');
     expect(html).toContain('-30%');
     expect(html).toContain('Cashback');
+    expect(html).toContain('value="1,250.50"');
   });
 });

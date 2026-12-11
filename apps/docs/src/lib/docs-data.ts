@@ -24,7 +24,7 @@ export interface DocPageSpec {
 }
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nadeerep07.github.io/dirham-kit';
-export const PACKAGE_VERSION = '0.1.1';
+export const PACKAGE_VERSION = '0.1.2';
 
 export const DOC_PAGES: DocPageSpec[] = [
   {
@@ -257,6 +257,8 @@ export const DOC_PAGES: DocPageSpec[] = [
     props: [
       { name: 'value / defaultValue', type: 'number | string | null', defaultValue: 'undefined', description: 'Controlled or uncontrolled value.' },
       { name: 'decimalDigits', type: 'number', defaultValue: '2', description: 'Max decimal places allowed.' },
+      { name: 'padDecimals', type: 'boolean', defaultValue: 'false', description: 'Pad trailing zeros (e.g. 1250.5 -> "1,250.50") when blurred or on initial render.' },
+      { name: 'formatOnBlur', type: 'boolean', defaultValue: 'false', description: 'Format and pad current numeric value to decimalDigits on blur.' },
       { name: 'minAmount / maxAmount', type: 'number', defaultValue: 'undefined', description: 'Validation bounds.' },
       { name: 'showClearButton', type: 'boolean', defaultValue: 'false', description: 'Show accessible clear button.' },
       { name: 'onValueChange / onFilsChange', type: 'callbacks', defaultValue: 'undefined', description: 'Typed numeric and integer Fils callbacks.' },

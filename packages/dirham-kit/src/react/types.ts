@@ -1,9 +1,13 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type {
+  DirhamDiscountBadgeType,
   DirhamInputValue,
   DirhamRoundingMode,
   DirhamSymbolPosition,
   DirhamSymbolType,
+  FormatDirhamInputOptions,
+  FormatDirhamOptions,
+  FormattedInputResult,
 } from '../types';
 
 /**
@@ -66,9 +70,19 @@ export interface DirhamConfig {
 }
 
 /**
+ * Native HTML attributes forwarded to the rendered root element (`id`, `title`, `data-*`, `aria-*`, etc.).
+ */
+export type DirhamHtmlAttributes = Omit<
+  HTMLAttributes<HTMLElement>,
+  'color' | 'prefix' | 'style' | 'className' | 'dir' | 'children'
+> & {
+  [key: `data-${string}`]: string | number | boolean | undefined;
+};
+
+/**
  * Common props shared by price-rendering React components.
  */
-export interface DirhamPriceCommonProps extends DirhamConfig {
+export interface DirhamPriceCommonProps extends DirhamConfig, DirhamHtmlAttributes {
   /** Optional prefix content rendered before the formatted price. */
   prefix?: ReactNode;
   /** Optional suffix content rendered after the formatted price. */
@@ -77,8 +91,68 @@ export interface DirhamPriceCommonProps extends DirhamConfig {
   fallback?: ReactNode;
   /** Optional text direction (`'ltr' | 'rtl' | 'auto'`). */
   dir?: 'ltr' | 'rtl' | 'auto';
-  /** Accessible label for screen readers. */
-  'aria-label'?: string;
 }
 
-export type { DirhamInputValue };
+const DIRHAM_CONFIG_KEYS: ReadonlySet<string> = new Set<keyof DirhamConfig>([
+  'symbolType',
+  'locale',
+  'showDecimals',
+  'decimalDigits',
+  'minimumFractionDigits',
+  'maximumFractionDigits',
+  'formatNumber',
+  'compact',
+  'symbolPosition',
+  'symbolSpacing',
+  'symbolSize',
+  'useEasternArabicNumerals',
+  'roundingMode',
+  'fontFamily',
+  'fontSize',
+  'fontWeight',
+  'color',
+  'symbolColor',
+  'amountColor',
+  'verticalAlign',
+  'className',
+  'style',
+  'symbolClassName',
+  'amountClassName',
+  'symbolStyle',
+  'amountStyle',
+]);
+
+/**
+ * Splits a component's props into `DirhamConfig` props and native HTML attributes
+ * so non-DOM configuration props are never leaked onto rendered HTML elements.
+ */
+export function splitConfigAndHtmlProps<T extends Record<string, unknown>>(
+  props: T,
+): { configProps: DirhamConfig; htmlProps: DirhamHtmlAttributes } {
+  const configProps: Record<string, unknown> = {};
+  const htmlProps: Record<string, unknown> = {};
+
+  for (const [key, value] of Object.entries(props)) {
+    if (DIRHAM_CONFIG_KEYS.has(key)) {
+      configProps[key] = value;
+    } else {
+      htmlProps[key] = value;
+    }
+  }
+
+  return {
+    configProps: configProps as DirhamConfig,
+    htmlProps: htmlProps as DirhamHtmlAttributes,
+  };
+}
+
+export type {
+  DirhamDiscountBadgeType,
+  DirhamInputValue,
+  DirhamRoundingMode,
+  DirhamSymbolPosition,
+  DirhamSymbolType,
+  FormatDirhamInputOptions,
+  FormatDirhamOptions,
+  FormattedInputResult,
+};

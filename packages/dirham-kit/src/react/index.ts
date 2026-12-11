@@ -15,4 +15,16 @@ export {
   type DirhamEasing,
   type DirhamEasingPreset,
 } from './AnimatedDirhamPrice';
-export type { DirhamConfig, DirhamPriceCommonProps } from './types';
+export type {
+  DirhamConfig,
+  DirhamDiscountBadgeType,
+  DirhamHtmlAttributes,
+  DirhamInputValue,
+  DirhamPriceCommonProps,
+  DirhamRoundingMode,
+  DirhamSymbolPosition,
+  DirhamSymbolType,
+  FormatDirhamInputOptions,
+  FormatDirhamOptions,
+  FormattedInputResult,
+} from './types';

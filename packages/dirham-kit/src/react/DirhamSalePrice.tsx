@@ -5,7 +5,11 @@ import { formatDirham } from '../format';
 import type { DirhamDiscountBadgeType, DirhamInputValue } from '../types';
 import { useDirhamConfig } from './context';
 import { mergeConfig, renderDirhamPrice } from './DirhamPrice';
-import type { DirhamConfig, DirhamPriceCommonProps } from './types';
+import {
+  splitConfigAndHtmlProps,
+  type DirhamConfig,
+  type DirhamPriceCommonProps,
+} from './types';
 
 export interface DirhamSalePriceProps extends DirhamPriceCommonProps {
   /** Original (regular) price before discount. */
@@ -67,10 +71,11 @@ export function renderDirhamSalePrice(
     style,
     dir,
     'aria-label': ariaLabel,
-    ...restConfig
+    ...rest
   } = props;
 
-  const cfg = mergeConfig(providerConfig, restConfig);
+  const { configProps, htmlProps } = splitConfigAndHtmlProps(rest);
+  const cfg = mergeConfig(providerConfig, configProps);
   const locale = cfg.locale ?? DEFAULT_LOCALE;
   const discountPct = calculateDiscountPercentage(originalAmount, saleAmount);
   const savings = calculateSavings(originalAmount, saleAmount);
@@ -108,7 +113,7 @@ export function renderDirhamSalePrice(
 
   const saleNode = renderDirhamPrice(
     {
-      ...restConfig,
+      ...configProps,
       amount: saleAmount,
       className: saleClassName,
       style: defaultSaleStyle,
@@ -127,7 +132,7 @@ export function renderDirhamSalePrice(
     >
       {renderDirhamPrice(
         {
-          ...restConfig,
+          ...configProps,
           amount: originalAmount,
           className: undefined,
           style: undefined,
@@ -179,7 +184,13 @@ export function renderDirhamSalePrice(
 
   if (layout === 'vertical') {
     return (
-      <div className={rootClassName} style={rootStyle} dir={dir} aria-label={ariaLabel}>
+      <div
+        {...htmlProps}
+        className={rootClassName}
+        style={rootStyle}
+        dir={dir}
+        aria-label={ariaLabel}
+      >
         <div
           style={{
             display: 'inline-flex',
@@ -196,7 +207,13 @@ export function renderDirhamSalePrice(
   }
 
   return (
-    <div className={rootClassName} style={rootStyle} dir={dir} aria-label={ariaLabel}>
+    <div
+      {...htmlProps}
+      className={rootClassName}
+      style={rootStyle}
+      dir={dir}
+      aria-label={ariaLabel}
+    >
       {saleNode}
       {originalNode}
       {badgeNode}

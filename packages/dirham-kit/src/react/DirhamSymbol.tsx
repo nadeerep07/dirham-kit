@@ -2,8 +2,9 @@ import * as React from 'react';
 import { getDirhamSymbolText } from '../symbol';
 import type { DirhamSymbolType } from '../types';
 import { DirhamIcon } from './DirhamIcon';
+import type { DirhamHtmlAttributes } from './types';
 
-export interface DirhamSymbolProps {
+export interface DirhamSymbolProps extends DirhamHtmlAttributes {
   /** Symbol type (`'icon' | 'arabic' | 'aed' | 'dh'`). Defaults to `'icon'`. */
   type?: DirhamSymbolType;
   /** Size for icon or font-size for text symbols. */
@@ -35,7 +36,11 @@ export function DirhamSymbol({
   style,
   ariaLabel = 'UAE Dirham',
   decorative = false,
+  'aria-label': ariaLabelAttr,
+  ...htmlProps
 }: DirhamSymbolProps) {
+  const effectiveAriaLabel = ariaLabelAttr ?? ariaLabel;
+
   if (type === 'icon') {
     return (
       <DirhamIcon
@@ -44,8 +49,9 @@ export function DirhamSymbol({
         verticalAlign={verticalAlign}
         className={className}
         style={style}
-        ariaLabel={ariaLabel}
+        ariaLabel={effectiveAriaLabel}
         decorative={decorative}
+        {...(htmlProps as React.SVGProps<SVGSVGElement>)}
       />
     );
   }
@@ -62,10 +68,11 @@ export function DirhamSymbol({
 
   return (
     <span
+      {...htmlProps}
       className={className ? `dirham-symbol ${className}` : 'dirham-symbol'}
       style={mergedStyle}
       aria-hidden={decorative || undefined}
-      aria-label={!decorative ? ariaLabel : undefined}
+      aria-label={!decorative ? effectiveAriaLabel : undefined}
     >
       {text}
     </span>
