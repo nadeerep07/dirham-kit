@@ -3,7 +3,7 @@
 > A customizable UAE Dirham currency toolkit for JavaScript, TypeScript, React and Next.js, featuring currency formatting, symbol components, price ranges, sale prices, currency inputs, animations and global theming.
 
 - Package: `dirham-kit`
-- Version: `0.1.0`
+- Version: `0.1.1`
 - License: MIT
 - Author: Nadeer E P (https://www.nadeerep.in/)
 - Repository: https://github.com/nadeerep07/dirham-kit

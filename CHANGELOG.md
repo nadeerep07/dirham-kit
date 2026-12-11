@@ -3,7 +3,13 @@
 All notable changes to `dirham-kit` will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-11 (Prerelease — Unpublished)
+## [0.1.1] - 2026-12-11
+
+### Changed
+- Updated package homepage to live documentation & interactive playground (`https://nadeerep07.github.io/dirham-kit`).
+- Refined npm README header with badges and direct links to live docs and playground.
+
+## [0.1.0] - 2026-12-11
 
 ### Added
 - Framework-independent TypeScript core (`dirham-kit`):

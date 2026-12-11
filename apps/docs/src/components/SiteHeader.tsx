@@ -34,7 +34,7 @@ export function SiteHeader() {
             <DirhamIcon size={18} color="currentColor" decorative />
           </span>
           <span>Dirham Kit</span>
-          <span className="brand-badge">v0.1.0 · AED</span>
+          <span className="brand-badge">v0.1.1 · AED</span>
         </Link>
         <nav className="nav-links" aria-label="Primary navigation">
           <Link href="/docs">Docs</Link>

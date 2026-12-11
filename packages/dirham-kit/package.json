@@ -1,6 +1,6 @@
 {
   "name": "dirham-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A customizable UAE Dirham currency toolkit for JavaScript, TypeScript, React and Next.js, featuring currency formatting, symbol components, price ranges, sale prices, currency inputs, animations and global theming.",
   "license": "MIT",
   "author": {
