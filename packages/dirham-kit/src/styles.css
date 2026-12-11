@@ -1,0 +1,151 @@
+/* Optional stylesheet for dirham-kit
+ * Zero global resets. All rules are scoped to .dirham-* classes.
+ * Components inherit surrounding typography and color by default.
+ */
+
+:root {
+  --dirham-gap: 0.25em;
+  --dirham-range-gap: 0.35em;
+  --dirham-sale-gap: 0.5rem;
+  --dirham-sale-original-opacity: 0.6;
+  --dirham-sale-badge-bg: #dc2626;
+  --dirham-sale-badge-color: #ffffff;
+  --dirham-badge-bg: rgba(0, 122, 61, 0.12);
+  --dirham-badge-color: #006633;
+  --dirham-badge-border: rgba(0, 122, 61, 0.24);
+  --dirham-input-border: rgba(128, 128, 128, 0.35);
+  --dirham-input-focus: #007a3d;
+  --dirham-input-error: #dc2626;
+  --dirham-input-bg: transparent;
+}
+
+.dirham-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+.dirham-symbol {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.dirham-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--dirham-gap);
+  font-variant-numeric: tabular-nums;
+}
+
+.dirham-inline-text {
+  display: inline;
+}
+
+.dirham-price-range {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--dirham-range-gap);
+  font-variant-numeric: tabular-nums;
+}
+
+.dirham-sale-price {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dirham-sale-gap);
+}
+
+.dirham-sale-price--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.dirham-sale-price__original {
+  text-decoration: line-through;
+  opacity: var(--dirham-sale-original-opacity);
+}
+
+.dirham-sale-price__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.45rem;
+  border-radius: 0.25rem;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.25;
+  background-color: var(--dirham-sale-badge-bg);
+  color: var(--dirham-sale-badge-color);
+}
+
+.dirham-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.25;
+  background-color: var(--dirham-badge-bg);
+  color: var(--dirham-badge-color);
+  border: 1px solid var(--dirham-badge-border);
+}
+
+button.dirham-badge {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dirham-input-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--dirham-input-border);
+  border-radius: 0.5rem;
+  background-color: var(--dirham-input-bg);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dirham-input-wrapper:focus-within {
+  border-color: var(--dirham-input-focus);
+  box-shadow: 0 0 0 2px rgba(0, 122, 61, 0.2);
+}
+
+.dirham-input-wrapper[data-invalid='true'] {
+  border-color: var(--dirham-input-error);
+}
+
+.dirham-input-wrapper[data-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dirham-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.dirham-input-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 0.15rem;
+  line-height: 1;
+}
+
+.dirham-input-clear:hover {
+  opacity: 1;
+}

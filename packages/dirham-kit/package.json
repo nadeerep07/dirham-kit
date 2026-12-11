@@ -1,0 +1,94 @@
+{
+  "name": "dirham-kit",
+  "version": "0.1.0",
+  "description": "A comprehensive, customizable UAE Dirham currency toolkit for JavaScript, TypeScript, React and Next.js, featuring official symbol rendering, formatting, currency inputs, e-commerce components, animations and theming.",
+  "license": "MIT",
+  "author": {
+    "name": "Nadeer E P",
+    "url": "https://www.nadeerep.in/"
+  },
+  "homepage": "https://github.com/nadeerep07/dirham-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nadeerep07/dirham-kit.git",
+    "directory": "packages/dirham-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/nadeerep07/dirham-kit/issues"
+  },
+  "keywords": [
+    "dirham",
+    "dirham-symbol",
+    "uae-dirham",
+    "aed",
+    "currency",
+    "currency-formatting",
+    "react",
+    "nextjs",
+    "typescript",
+    "javascript",
+    "currency-input",
+    "price",
+    "ecommerce",
+    "fintech",
+    "fils",
+    "rtl",
+    "arabic"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.cjs"
+    },
+    "./react/server": {
+      "types": "./dist/react/server.d.ts",
+      "import": "./dist/react/server.mjs",
+      "require": "./dist/react/server.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup && cp src/styles.css dist/styles.css",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  }
+}

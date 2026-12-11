@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Pack & test artifacts
+.pack-check/
+*.tgz
+coverage/
+playwright-report/
+test-results/
+
+# Env & OS
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Internal planning & strategy docs (keep local, do not publish to GitHub)
+docs/COMPETITOR_ANALYSIS.md
+PROJECT_CONTEXT.md
+PROJECT_STATUS.md
+AGENTS.md

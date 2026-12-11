@@ -1,0 +1,44 @@
+{
+  "name": "dirham-kit-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.22.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter dirham-kit build",
+    "build:all": "pnpm -r build",
+    "test": "pnpm --filter dirham-kit test",
+    "test:watch": "pnpm --filter dirham-kit test:watch",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint packages/dirham-kit/src packages/dirham-kit/test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs:dev": "pnpm --filter dirham-kit-docs dev",
+    "docs:build": "pnpm --filter dirham-kit-docs build",
+    "pack:check": "pnpm --filter dirham-kit pack --pack-destination ../../.pack-check",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.4",
+    "@eslint/js": "^9.28.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "eslint": "^9.28.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.5.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.1",
+    "vitest": "^3.2.2"
+  }
+}
