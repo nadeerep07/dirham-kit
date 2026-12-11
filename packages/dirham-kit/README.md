@@ -1,8 +1,12 @@
 # Dirham Kit (`dirham-kit`)
 
+[![npm version](https://img.shields.io/npm/v/dirham-kit.svg)](https://www.npmjs.com/package/dirham-kit)
+[![license](https://img.shields.io/npm/l/dirham-kit.svg)](https://github.com/nadeerep07/dirham-kit/blob/main/LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6.svg)](https://www.typescriptlang.org/)
+
 A comprehensive, customizable UAE Dirham (AED) currency toolkit for JavaScript, TypeScript, React, and Next.js — featuring official symbol rendering, formatting, currency inputs, e-commerce components, animations, and theming.
 
-Created and maintained by **Nadeer E P** as the JavaScript & TypeScript counterpart to the Flutter [`dirham_symbol`](https://pub.dev/packages/dirham_symbol) package.
+**[Live Documentation](https://nadeerep07.github.io/dirham-kit)** · **[Interactive Playground](https://nadeerep07.github.io/dirham-kit/playground)** · **[Flutter Counterpart (`dirham_symbol`)](https://pub.dev/packages/dirham_symbol)**
 
 ## Why Dirham Kit?
 
