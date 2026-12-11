@@ -35,8 +35,8 @@ jobs:
       - name: Run full verification gate
         run: |
           pnpm lint
-          pnpm typecheck
           pnpm build
+          pnpm typecheck
           pnpm test
 
       - name: Publish with npm Trusted Publishing (OIDC)

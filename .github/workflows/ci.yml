@@ -28,11 +28,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck
-        run: pnpm typecheck
-
       - name: Build package
         run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Run unit, component, SSR, and export tests
         run: pnpm test
